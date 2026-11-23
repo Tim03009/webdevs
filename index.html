@@ -20,6 +20,28 @@
         </div>
     </nav>
     <main>
+        <section class="form-section" aria-labelledby="form-title">
+            <h2 id="form-title">Scooter bestellen</h2>
+            <form class="formulier">
+                <div class="form-row">
+                    <label for="naam">Naam</label>
+                    <input type="text" id="naam" name="naam" placeholder="Uw naam" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="email">E-mailadres</label>
+                    <input type="email" id="email" name="email" placeholder="voorbeeld@email.com" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="scooter">Welke scooter?</label>
+                    <input type="text" id="scooter" name="scooter" placeholder="Vul zelf een scooter in" required>
+                </div>
+
+                <button type="submit" class="submit-button">Bestelling versturen</button>
+            </form>
+        </section>
+
         <img class="hero" src="workshops/workshop%201/images/achtergrond.png" alt="Scootzz scooter webshop">
         <section class="scooters" aria-labelledby="scooters-title">
             <h2 id="scooters-title">Onze Zip scooters</h2>
