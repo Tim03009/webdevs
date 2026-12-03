@@ -29,7 +29,7 @@
                 </div>
 
                 <div class="form-row">
-                    <label for="email">E-mailadres</label>
+                    <label for="email">Uw Email</label>
                     <input type="email" id="email" name="email" placeholder="voorbeeld@email.com" required>
                 </div>
 

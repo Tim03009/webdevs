@@ -1,0 +1,296 @@
+/* De basisstijl voor de hele pagina. */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Zet de titel en navigatielinks netjes naast elkaar. */
+nav {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    color: rgb(255, 255, 255);
+    background: rgba(35, 35, 35, 0.9);
+    box-sizing: border-box;
+}
+
+
+#footer {
+    color: white;
+    padding: 30px;
+    background: #1769aa;
+    text-align: center;
+}
+
+/* Haalt de standaardmarge rond de titel weg. */
+nav h1 {
+    margin: 0;
+}
+
+/* Maakt de navigatielinks wit. */
+nav a {
+    color: white;
+}
+
+/* Geeft het hoofdgedeelte een donkere achtergrond. */
+main {
+    background: #222;
+}
+
+/* Maakt de grote bovenste afbeelding breed en passend. */
+.hero {
+    display: block;
+    width: 100%;
+    height: min(50vh, 500px);
+    object-fit: cover;
+    object-position: center;
+}
+
+.form-section {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 32px 24px 40px;
+}
+
+.form-section h2 {
+    margin: 0 0 20px;
+    color: white;
+}
+
+.formulier {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: white;
+    border-radius: 6px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-row label {
+    font-weight: bold;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.form-row textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    padding: 12px 16px;
+    color: white;
+    background: #1769aa;
+    border: 0;
+    border-radius: 4px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #125487;
+}
+
+/* Geeft de Zip-galerij ruimte en houdt die in het midden. */
+.scooters {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+}
+
+/* Stelt de titel boven de scooterfoto's in. */
+.scooters h2 {
+    margin: 0 0 24px;
+    color: white;
+}
+
+.scooter-details > h2 {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    color: white;
+}
+
+/* De parent zet de scooterkaartjes van links naar rechts in rijen. */
+.scooter-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.scooter-card {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 12px;
+    background: white;
+}
+
+/* Zorgt dat de scooterfoto netjes in het kaartje past. */
+.scooter-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+
+/* Geeft de naam en prijs wat ruimte in het kaartje. */
+.scooter-card h3,
+.scooter-card p {
+    margin: 12px 0 0;
+}
+
+.scooter-card p {
+    font-weight: bold;
+}
+
+/* Maakt de link naar de scooterinformatie op een knop laten lijken. */
+.detail-button {
+    display: block;
+    margin-top: auto;
+    padding: 10px 14px;
+    color: white;
+    background: #1769aa;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.detail-button:hover {
+    background: #125487;
+}
+
+.detail-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.scooter-details .detail-page {
+    display: none;
+}
+
+.scooter-details .detail-page:target {
+    display: block;
+}
+
+.detail-card {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 24px;
+    color: #222;
+    background: white;
+}
+
+.extra-info {
+    margin-top: 20px;
+    padding: 24px;
+    color: #222;
+    background: white;
+}
+
+.extra-info h2 {
+    margin-top: 0;
+}
+
+.detail-card img {
+    display: block;
+    width: 55%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+
+.detail-info h2 {
+    margin-top: 0;
+}
+
+.detail-price {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 14px;
+    color: white;
+    background: #1769aa;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.back-button:hover {
+    background: #125487;
+}
+
+
+/* Op kleinere schermen staan de foto's in twee kolommen. */
+@media (max-width: 800px) {
+    .scooter-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Op telefoons staan de foto's onder elkaar in één kolom. */
+@media (max-width: 520px) {
+    .scooters {
+        padding: 24px 16px 36px;
+    }
+
+    .scooter-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .scooter-card {
+        padding: 8px;
+    }
+
+    .scooter-card h3 {
+        font-size: 1rem;
+    }
+
+    .detail-button {
+        padding: 8px;
+        font-size: 0.875rem;
+    }
+
+    .detail-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .detail-card img {
+        width: 100%;
+    }
+
+    .detail-page {
+        padding: 24px 16px;
+    }
+}
