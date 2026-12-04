@@ -44,10 +44,15 @@ $producten = [
     <main>
         <section class="form-section" aria-labelledby="form-title">
             <h2 id="form-title">Scooter bestellen</h2>
-            <form class="formulier">
+            <form class="formulier" action="bedankt.php" method="post">
                 <div class="form-row">
-                    <label for="naam">Naam</label>
-                    <input type="text" id="naam" name="naam" placeholder="Uw naam" required>
+                    <label for="voornaam">Voornaam</label>
+                    <input type="text" id="voornaam" name="voornaam" placeholder="Uw voornaam" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="achternaam">Achternaam</label>
+                    <input type="text" id="achternaam" name="achternaam" placeholder="Uw achternaam" required>
                 </div>
 
                 <div class="form-row">
@@ -57,7 +62,12 @@ $producten = [
 
                 <div class="form-row">
                     <label for="scooter">Welke scooter?</label>
-                    <input type="text" id="scooter" name="scooter" placeholder="Vul zelf een scooter in" required>
+                    <select id="scooter" name="scooter" required>
+                        <option value="" disabled selected>Kies een scooter</option>
+                        <?php foreach ($producten as $product) { ?>
+                        <option value="<?php echo htmlspecialchars($product['naam'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($product['naam'], ENT_QUOTES, 'UTF-8'); ?></option>
+                        <?php } ?>
+                    </select>
                 </div>
 
                 <button type="submit" class="submit-button">Bestelling versturen</button>

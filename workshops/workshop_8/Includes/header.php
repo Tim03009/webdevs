@@ -11,7 +11,7 @@
         <h1>scootzz</h1>
         <div>
             <a href="index.php">Home</a>
-            <a href="#scooters-title">Scooters</a>
+            <a href="index.php#scooters-title">Scooters</a>
             <a href="#">Onderdelen & Accessoires</a>
             <a href="#">Helmen</a>
             <a href="#">Contact</a>
