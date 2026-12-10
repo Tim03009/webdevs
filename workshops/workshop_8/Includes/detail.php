@@ -7,7 +7,10 @@
                 <p class="detail-price"><?php echo $product['prijs']; ?></p>
                 <p><strong>Model:</strong> <?php echo $product['model']; ?></p>
                 <p><strong>Uitvoering:</strong> <?php echo $product['uitvoering']; ?></p>
-                <a class="back-button" href="index.php">Terug naar scooters</a>
+                <div class="detail-actions">
+                    <a class="order-button" href="bestellen.php?scooter=<?php echo rawurlencode($product['naam']); ?>">Bestel deze scooter</a>
+                    <a class="back-button" href="index.php">Terug naar scooters</a>
+                </div>
             </div>
         </article>
         <section class="extra-info" aria-labelledby="extra-info-title">

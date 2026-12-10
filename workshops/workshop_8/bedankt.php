@@ -5,11 +5,10 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 }
 
 if (
-    !isset($_POST["voornaam"], $_POST["achternaam"], $_POST["email"], $_POST["scooter"]) ||
-    !is_string($_POST["voornaam"]) ||
-    !is_string($_POST["achternaam"]) ||
-    !is_string($_POST["email"]) ||
-    !is_string($_POST["scooter"])
+    !is_string($_POST["voornaam"] ?? null) ||
+    !is_string($_POST["achternaam"] ?? null) ||
+    !is_string($_POST["email"] ?? null) ||
+    !is_string($_POST["scooter"] ?? null)
 ) {
     http_response_code(400);
     exit("Vul alle velden in.");
@@ -30,12 +29,15 @@ if (
     exit("Vul alle velden correct in.");
 }
 
+$naam = htmlspecialchars($voornaam . " " . $achternaam, ENT_QUOTES, "UTF-8");
+$scooter = htmlspecialchars($scooter, ENT_QUOTES, "UTF-8");
+
 include __DIR__ . "/Includes/header.php";
 ?>
-<main class="form-section">
+<main class="bedankt-pagina" style="color: #fff;">
     <h2>Bedankt!</h2>
-    <p>Bedankt, <strong><?php echo htmlspecialchars($voornaam, ENT_QUOTES, "UTF-8"); ?> <?php echo htmlspecialchars($achternaam, ENT_QUOTES, "UTF-8"); ?></strong>.</p>
-    <p>We hebben je aanvraag ontvangen voor <?php echo htmlspecialchars($scooter, ENT_QUOTES, "UTF-8"); ?>.</p>
+    <p>Bedankt, <strong><?php echo $naam; ?></strong>.</p>
+    <p>We hebben je aanvraag ontvangen voor <?php echo $scooter; ?>.</p>
     <a class="back-button" href="index.php">Terug naar de website</a>
 </main>
 <?php include __DIR__ . "/Includes/footer.php"; ?>

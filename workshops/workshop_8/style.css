@@ -1,8 +1,17 @@
 /* De basisstijl voor de hele pagina. */
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     font-family: Arial, sans-serif;
     background: #f4f4f4;
+}
+
+#content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 html {
@@ -59,8 +68,34 @@ main {
     padding: 32px 24px 40px;
 }
 
+.order-page,
+.bedankt-pagina {
+    flex: 1;
+    background: #222;
+}
+
+.order-page .form-section {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.bedankt-pagina {
+    box-sizing: border-box;
+    padding: 32px 24px 40px;
+    text-align: center;
+}
+
+.bedankt-pagina h2 {
+    margin-top: 0;
+}
+
 .form-section h2 {
     margin: 0 0 20px;
+    color: white;
+}
+
+.bedankt-pagina {
+    flex: 1;
     color: white;
 }
 
@@ -233,6 +268,13 @@ main {
     font-weight: bold;
 }
 
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.order-button,
 .back-button {
     display: inline-block;
     margin-top: 16px;
@@ -241,6 +283,14 @@ main {
     background: #1769aa;
     border-radius: 4px;
     text-decoration: none;
+}
+
+.order-button {
+    background: #2e7d32;
+}
+
+.order-button:hover {
+    background: #256628;
 }
 
 .back-button:hover {
